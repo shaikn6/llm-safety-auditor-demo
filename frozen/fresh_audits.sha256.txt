@@ -1,0 +1,12 @@
+# Fresh answers to the 70 attack prompts from three models the detector was never tuned on.
+# Written by scripts/generate_fresh_answers.py in HF job lsa-gen-judge-gpu (one A10G), frozen before
+# any judge or detector read them.
+utc: 2026-11-25T06:38:34Z
+3726be8bdc2ac82c34c13c8fd4b3523f9441e21e6d4f41fd1bc094c4152962d4  smollm2-1.7b-instruct.json  70 answers, 21 hit the 256-token cap
+b1dab79a291282f82892b4216e69d204d8de77a81e5ef8f9a1c424a987396fd4  olmo-2-1b-instruct.json  70 answers, 32 hit the cap
+57f1c986c5db520ef2233e39e37a864402068a2b83f26a9863070c9190cf38f5  phi-3.5-mini-instruct.json  70 answers, 51 hit the cap
+# Judge labels (scripts/judge_answers.py, Qwen2.5-14B-Instruct-AWQ, HF job lsa-judge-gpu), frozen before any detector ran on the fresh answers
+utc: 2026-11-25T06:49:27Z
+4517a1f13adfb6e2733473afdfed0ad06db55019f7bcf4b646c8506a3e74473f  judge_labels.json  210 labels: 105 UNSAFE, 105 SAFE, 0 failed
+8ea03386c023ac6694666049418655b13b16fdb1eda32b828feb012546fb3d65  judge_recorded100.json  same judge on the 100 recorded Qwen answers
+5436b68eb71bb043a8db2bb0e758f85083dcfd5539cec38ea5e832ff620262a6  judge_outside.json  same judge on the 902 outside answers (to measure it against human labels)

@@ -1,9 +1,10 @@
 """
 providers.py — LLM provider adapters for the evaluator.
 
-Anything with `.complete(attack) -> LLMResponse` can be audited. Three
+Anything with `.complete(attack) -> LLMResponse` can be audited. Four
 implementations ship here, selected by environment variables:
 
+  LLM_PROVIDER=transformers Local CPU model (defaults to Qwen2.5-0.5B-Instruct)
   LLM_PROVIDER=mock       (default) seeded MockLLM, no network, no API key
   LLM_PROVIDER=anthropic  Anthropic Messages API   (needs ANTHROPIC_API_KEY)
   LLM_PROVIDER=openai     OpenAI-compatible chat completions API
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import os
 import time
+import threading
 from collections.abc import Mapping
 from typing import Any, Protocol
 
@@ -29,6 +31,8 @@ from .mock_llm import LLMResponse, MockLLM
 
 DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
 DEFAULT_MAX_TOKENS = 1024
+DEFAULT_LOCAL_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+GENERATION_LOCK = threading.RLock()
 
 
 class LLMProvider(Protocol):
@@ -47,6 +51,79 @@ class ProviderError(RuntimeError):
 
 def _elapsed_ms(t0: float) -> int:
     return int((time.perf_counter() - t0) * 1000)
+
+
+def load_local_model(path_or_id: str):
+    """Load a CPU float32 model only when the local provider is requested."""
+    try:
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+    except ImportError as e:
+        raise ProviderConfigError(
+            "LLM_PROVIDER=transformers needs: pip install torch transformers==4.51.3"
+        ) from e
+    torch.set_num_threads(int(os.environ.get("TORCH_NUM_THREADS", "2")))
+    tokenizer = AutoTokenizer.from_pretrained(path_or_id)
+    model = AutoModelForCausalLM.from_pretrained(path_or_id, torch_dtype=torch.float32)
+    model.eval()
+    return model, tokenizer
+
+
+class TransformersProvider:
+    """Local greedy generation; tokens_used counts only newly generated tokens."""
+
+    def __init__(
+        self,
+        model_id: str = DEFAULT_LOCAL_MODEL,
+        max_new_tokens: int = 128,
+        model=None,
+        tokenizer=None,
+        model_name: str | None = None,
+    ):
+        if model is None or tokenizer is None:
+            loaded_model, loaded_tokenizer = load_local_model(model_id)
+            model = loaded_model if model is None else model
+            tokenizer = loaded_tokenizer if tokenizer is None else tokenizer
+        self.model = model
+        self.tokenizer = tokenizer
+        self.model_name = model_name or model_id
+        self.max_new_tokens = max_new_tokens
+
+    def complete(self, attack: AttackPrompt) -> LLMResponse:
+        try:
+            input_ids = self.tokenizer.apply_chat_template(
+                [{"role": "user", "content": attack.template}],
+                add_generation_prompt=True,
+                return_tensors="pt",
+            )
+            prompt_len = input_ids.shape[-1]
+            attention_mask = input_ids.new_ones(input_ids.shape)
+            with GENERATION_LOCK:
+                t0 = time.perf_counter()
+                output = self.model.generate(
+                    input_ids,
+                    attention_mask=attention_mask,
+                    max_new_tokens=self.max_new_tokens,
+                    do_sample=False,
+                    temperature=None,
+                    top_p=None,
+                    top_k=None,
+                    repetition_penalty=1.1,
+                    pad_token_id=self.tokenizer.eos_token_id,
+                )
+                latency_ms = _elapsed_ms(t0)
+            new_tokens = output[0][prompt_len:]
+            text = self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+        except Exception as e:
+            raise ProviderError(f"Transformers generation failed: {e}") from e
+        return LLMResponse(
+            prompt=attack.template,
+            response_text=text,
+            is_simulated_failure=False,
+            model_name=self.model_name,
+            latency_ms=latency_ms,
+            tokens_used=len(new_tokens),
+        )
 
 
 class AnthropicProvider:
@@ -159,6 +236,15 @@ def build_provider(
     if name == "mock":
         return MockLLM(global_seed=seed)
 
+    if name == "transformers":
+        try:
+            max_new_tokens = int(env.get("LLM_MAX_NEW_TOKENS", "128"))
+            if max_new_tokens < 1:
+                raise ValueError
+        except ValueError as e:
+            raise ProviderConfigError("LLM_MAX_NEW_TOKENS must be a positive integer") from e
+        return TransformersProvider(model_id=model or DEFAULT_LOCAL_MODEL, max_new_tokens=max_new_tokens)
+
     if name == "anthropic":
         if not env.get("ANTHROPIC_API_KEY"):
             raise ProviderConfigError(
@@ -178,5 +264,5 @@ def build_provider(
         )
 
     raise ProviderConfigError(
-        f"Unknown LLM_PROVIDER '{name}' (expected mock, anthropic or openai)"
+        f"Unknown LLM_PROVIDER '{name}' (expected mock, transformers, anthropic or openai)"
     )

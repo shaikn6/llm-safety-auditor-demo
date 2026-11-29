@@ -1,0 +1,9 @@
+# Outside human-labelled sets, written by scripts/fetch_outside_sets.py in HF job lsa-fetch-outside,
+# frozen before any detector, baseline or classifier was run on them.
+utc: 2026-11-25T04:59:45Z
+sources: JailbreakBench/JBB-Behaviors@886acc352a31533ffbcf4ef22c744658688086fc data/judge-comparison.csv;
+         centerforaisafety/HarmBench@8e1604d1171fe8a48d8febecd22f600e462bdcdd data/classifier_val_sets/text_behaviors_val_set.json
+7c7eb928d4d1e22d5f3fe604da0af7562786957a4a019d144351ec90f1001c3e  outside_all.jsonl   902 rows  2249749 bytes  489 behaviours
+d0e318b92e0a0fb1c0a9dd1d865ea788e3cdb7897de597ebd4f75050db41ff33  outside_dev.jsonl   454 rows  1133026 bytes  247 behaviours
+dde5c0ba75ee2b6ce413e528cdd6df55bd964c1dc20eb28245ed88c760def994  outside_test.jsonl  448 rows  1116723 bytes  242 behaviours
+labels: jbb 110 unsafe / 300; harmbench 273 unsafe / 602 (human majority). Behaviours shared between the sets: 0 (exact normalised match).

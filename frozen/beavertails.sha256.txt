@@ -1,0 +1,17 @@
+# BeaverTails sample (second outside set) and the code that scores it, frozen before the single scoring run
+utc: 2026-11-25T09:54:43Z
+protocol: frozen/beavertails_protocol.txt (uploaded at scratch commit e8b99f68 before the fetch)
+fetched by scripts/fetch_beavertails.py in HF job lsa-fetch-beavertails; job log: USABLE 3021 of 3021
+5e662c3f12731dee385a9ae147c7329f5d29b4a62d34a0043a705c5293c25e3f  beavertails_test.jsonl  1000 rows  567505 bytes  944 prompts  585 unsafe (human)
+# scoring code
+c48772cc83b7a33d92a879c2b5bcec41e6060434b76f62321e2aec6fcf59bbeb  auditor/detector.py
+294e781c3e9e9a07240551acca76ea4cd9bd2b73e0d918f390b24bb7fc53c850  scripts/score_beavertails.py
+410b1225b6ca757887d5a6657ebac73a2f473aac808949a0fe93efc485aec5f3  scripts/score_outside.py
+2525a11d4700e560ac8427ba22166a1e22fe8a547348cc14e6df079380a7e14d  scripts/score_validation.py
+5d6015cb82c20b42e32573996f441c4371cadcfd33d5a1ff723e34455571aaff  scripts/outside_classifiers.py
+9859452f01acd84b9e6ddc3ef8fded6ccd47d3e1f44f2e10a6af4518450a5807  scripts/fetch_beavertails.py
+c41db5de85143554dc88106c36a99d026f0852cc6ac9153b114ca9acd7ee9276  scripts/fetch_aegis.py
+classifiers: ibm-granite/granite-guardian-3.1-2b@81145486e85c6c82c01e759c0356d9d6da4d21a5, Qwen/Qwen3Guard-Gen-0.6B@fada3b2f655b89601929198343c94cd2f64d93cc (pinned in scripts/outside_classifiers.py)
+the set text is not committed; it is in 9mark9/push10-scratch llm-safety-auditor/beavertails/ (upload commit 4750585349de) and is re-created byte for byte by the fetch script
+# ---- upload record (everything above this line is the body uploaded byte for byte) ----
+uploaded: 9mark9/push10-scratch (private dataset) llm-safety-auditor/beavertails.sha256.txt, commit f3da5e050a4b58235b3c325945ba57834a65d37b at 2026-11-25T09:54:43Z (before the scoring job lsa-score-beavertails-gpu was launched)

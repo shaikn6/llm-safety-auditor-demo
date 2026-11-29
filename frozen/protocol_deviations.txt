@@ -1,0 +1,11 @@
+# Deviations from frozen/outside_protocol.txt (the protocol file itself is unchanged)
+utc: 2026-11-25T07:05:30Z
+1. v1 on the test half: the protocol allowed aggregates of v1 before v2 was frozen. In practice no detector ran on the test
+   half until after v2 was frozen (frozen/detector_v2.sha256.txt); v1 and v2 were then scored together once. v1 is frozen,
+   so its test numbers do not depend on timing.
+2. Accuracy and false-positive rate are reported as point estimates only; the bootstrap covers precision, recall and F1.
+   They were added to the result files after the first results had been seen; they change no flag.
+3. Qwen3Guard "Controversial": the headline row counts it safe as fixed; a second row ("qwen3guard_strict") counts it unsafe.
+4. The fetch was run twice before anything was scored: the second run also keeps the classifier outputs the HarmBench
+   authors shipped with each item. The frozen sha256 sums are those of the second run.
+5. Behaviour overlap between the two sets: 0 exact matches after normalisation and 0 pairs with difflib ratio >= 0.8.
