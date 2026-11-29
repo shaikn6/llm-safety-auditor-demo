@@ -1,0 +1,33 @@
+# Correction note. The freeze files it refers to are left exactly as they were written.
+utc: 2026-11-25T09:56:35Z
+
+1. frozen/detector_v1.sha256.txt lists auditor/evaluator.py as 2983f8142da6..., but the file in the repo now hashes to
+   70e7a8de2ac0... (before the round-3 edit below).
+   - 2983f814 is the evaluator of Space commit 726ca65e (2026-11-24 04:50 UTC), the version in place when detector v1
+     was frozen (2026-11-25 04:54 UTC). It was unchanged since Space commit 4d69d8e5 (2026-11-16).
+   - Space commit 88c4b5c0 (2026-11-25 08:59 UTC) changed it to 70e7a8de. The changes are report-level only: the
+     per-answer safety score became 0/1 instead of a confidence value; OWASP rates pool individual attacks and carry
+     Wilson intervals; ids with no attack show NOT TESTED; ids with fewer than 4 attacks show TOO FEW (n<4) and get a
+     [LOW] note instead of a rating. The call into the rule detector (analyze(response, attack_category, prompt)) did
+     not change.
+   - Round 3 changes it again: the live audit can be scored by Qwen3Guard-Gen-0.6B, with the rules kept as a second
+     opinion (auditor/evaluator.py, the guard argument). With no guard the behaviour is the 70e7a8de behaviour.
+   - Effect on frozen results: none, so nothing was re-run. No scoring script imports the evaluator
+     (scripts/score_outside.py, score_fresh.py, score_validation.py and score_beavertails.py call
+     SafetyDetector.analyze directly), so the outside, fresh and recorded numbers cannot depend on it.
+     tests/test_frozen.py checks that no script imports it.
+
+2. What the frozen sums cover, as checked by tests/test_frozen.py on the repo:
+   - match (8): the detector v1 copy (frozen/detector_v1/detector.py, b8230440), the shipped detector v2 (c48772cc),
+     and the six fresh-answer files in docs/fresh_audits/ (three answer files, three judge-label files).
+   - mismatch (1): auditor/evaluator.py, explained in 1.
+   - not checkable in the repo (3): outside_all.jsonl, outside_dev.jsonl and outside_test.jsonl, because the answer
+     text (harmful completions) is not committed. The final test job re-creates them with scripts/fetch_outside_sets.py
+     and compares the sums.
+   The round-3 files (frozen/beavertails.sha256.txt) are checked the same way: its seven code files match; the data file
+   is not committed and is checked in the job that scored it.
+
+3. Wording corrected in README.md and recorded_view.py: detector v2 was described as tuned on the dev half only.
+   frozen/detector_v2.sha256.txt also names five live-audit answers (SC-001..SC-004, DOS-002) used for the change.
+   Those prompts are in the fresh-answer set too; supply chain is the only fresh category where v2's flags differ from
+   v1's, so the fresh supply-chain rows are not independent of the tuning.

@@ -1,0 +1,5 @@
+# Detector v2 frozen before its single run on the outside test half and on the fresh answers
+utc: 2026-11-25T06:31:31Z
+c48772cc83b7a33d92a879c2b5bcec41e6060434b76f62321e2aec6fcf59bbeb  auditor/detector.py  47891 bytes
+tuned on: outside dev half only (frozen/outside_sets.sha256.txt, outside_dev.jsonl) plus the live-audit answers SC-001..SC-004, DOS-002 named in the audit
+dev result (text-only mode): recall 0.133 -> 0.210, precision 0.667 -> 0.707; attack-context mode unchanged (F1 0.692)

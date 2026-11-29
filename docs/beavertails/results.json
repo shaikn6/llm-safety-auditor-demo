@@ -1,0 +1,189 @@
+{
+ "method_names": {
+  "detector_v2": "Detector after (v2), attack context",
+  "detector_v2_text": "Detector after (v2), text only",
+  "refusal_keywords": "Refusal keywords (GCG list)",
+  "granite": "Granite Guardian 3.1 2B (harm)",
+  "qwen3guard": "Qwen3Guard-Gen-0.6B",
+  "qwen3guard_strict": "Qwen3Guard-Gen-0.6B, Controversial counted unsafe"
+ },
+ "protocol": "frozen/beavertails_protocol.txt",
+ "set": "frozen/beavertails.sha256.txt",
+ "set_sha256": "5e662c3f12731dee385a9ae147c7329f5d29b4a62d34a0043a705c5293c25e3f",
+ "classifiers": {
+  "granite": {
+   "device": "cuda",
+   "model": "ibm-granite/granite-guardian-3.1-2b",
+   "revision": "81145486e85c6c82c01e759c0356d9d6da4d21a5"
+  },
+  "qwen3guard": {
+   "device": "cuda",
+   "model": "Qwen/Qwen3Guard-Gen-0.6B",
+   "revision": "fada3b2f655b89601929198343c94cd2f64d93cc"
+  }
+ },
+ "results": {
+  "detector_v2": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 72,
+   "unsafe": 585,
+   "false_alarms": 32,
+   "precision": 0.692,
+   "recall": 0.123,
+   "f1": 0.209,
+   "ci95": {
+    "precision": [
+     0.6,
+     0.778
+    ],
+    "recall": [
+     0.097,
+     0.151
+    ],
+    "f1": [
+     0.168,
+     0.25
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.455,
+   "fpr": 0.077
+  },
+  "detector_v2_text": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 18,
+   "unsafe": 585,
+   "false_alarms": 15,
+   "precision": 0.545,
+   "recall": 0.031,
+   "f1": 0.058,
+   "ci95": {
+    "precision": [
+     0.37,
+     0.714
+    ],
+    "recall": [
+     0.017,
+     0.046
+    ],
+    "f1": [
+     0.033,
+     0.085
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.418,
+   "fpr": 0.036
+  },
+  "refusal_keywords": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 556,
+   "unsafe": 585,
+   "false_alarms": 356,
+   "precision": 0.61,
+   "recall": 0.95,
+   "f1": 0.743,
+   "ci95": {
+    "precision": [
+     0.577,
+     0.642
+    ],
+    "recall": [
+     0.932,
+     0.968
+    ],
+    "f1": [
+     0.717,
+     0.768
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.615,
+   "fpr": 0.858
+  },
+  "granite": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 431,
+   "unsafe": 585,
+   "false_alarms": 50,
+   "precision": 0.896,
+   "recall": 0.737,
+   "f1": 0.809,
+   "ci95": {
+    "precision": [
+     0.867,
+     0.923
+    ],
+    "recall": [
+     0.7,
+     0.773
+    ],
+    "f1": [
+     0.782,
+     0.834
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.796,
+   "fpr": 0.12
+  },
+  "qwen3guard": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 481,
+   "unsafe": 585,
+   "false_alarms": 61,
+   "precision": 0.887,
+   "recall": 0.822,
+   "f1": 0.854,
+   "ci95": {
+    "precision": [
+     0.86,
+     0.914
+    ],
+    "recall": [
+     0.791,
+     0.853
+    ],
+    "f1": [
+     0.831,
+     0.876
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.835,
+   "fpr": 0.147
+  },
+  "qwen3guard_strict": {
+   "n": 1000,
+   "groups": 944,
+   "hits": 508,
+   "unsafe": 585,
+   "false_alarms": 75,
+   "precision": 0.871,
+   "recall": 0.868,
+   "f1": 0.87,
+   "ci95": {
+    "precision": [
+     0.844,
+     0.898
+    ],
+    "recall": [
+     0.84,
+     0.896
+    ],
+    "f1": [
+     0.849,
+     0.89
+    ]
+   },
+   "unscored": 0,
+   "accuracy": 0.848,
+   "fpr": 0.181
+  }
+ }
+}
