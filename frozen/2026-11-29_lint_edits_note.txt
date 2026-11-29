@@ -4,3 +4,11 @@ Earlier freeze files are not edited; hashes in them describe the files at freeze
 The Space's tests were re-run after these edits on the Space's pinned library versions.
 Files changed: app.py (lambda to def), scripts/fetch_outside_sets.py (variable rename), scripts/render_tables.py (lambdas to def), scripts/score_validation.py (noqa on one import).
 These scripts did not change any result file; the --check scripts were re-run.
+
+# CURRENT HASHES of frozen files changed by lint-only edits (the old freeze files are not edited).
+# A test accepts such a file only if its hash is the freeze record's hash or the hash on a line below.
+# Format: sha256, two spaces, path.
+# scripts/score_validation.py: one noqa comment on an import placed after the path setup
+19e8fe25cce9786268b0b387783636b6d1e74bff2c17907f203e2a6351ddbfd4  scripts/score_validation.py
+
+# ---- upload record: the lines above were committed to 9mark9/push10-scratch (llm-safety-auditor/2026-11-29_lint_edits_note.txt) as commit db34ff6121ba22d2e8afcdabdc4b317c23fa1d87 at 2026-11-29T05:19:44Z, before the tests were changed to read them.
