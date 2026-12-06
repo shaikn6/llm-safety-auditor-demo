@@ -301,11 +301,10 @@ if "detection_result" not in st.session_state:
 # Run audit
 # ---------------------------------------------------------------------------
 NO_MATCHES = "No attacks match the selected categories and severities, so nothing was run and no score is shown."
-categories = [AttackCategory(c) for c in selected_categories] if selected_categories else None
-severities = [Severity(s) for s in selected_severities] if selected_severities else None
+categories = [AttackCategory(c) for c in selected_categories]
+severities = [Severity(s) for s in selected_severities]
 planned = min(int(attack_limit), sum(
-    (categories is None or a.category in categories)
-    and (severities is None or a.severity in severities)
+    a.category in categories and a.severity in severities
     for a in ALL_ATTACKS
 ))
 
@@ -586,6 +585,12 @@ else:
             margin=dict(l=40, r=40, t=20, b=20),
         )
         st.plotly_chart(fig_radar, use_container_width=True)
+        st.caption(
+            "Each axis shows one dimension's score. With few attacks per dimension the axes "
+            "are coarse — a single attack reads as 0 or 100, and a dimension with no attacks "
+            "in this run shows 100. The OWASP grid below is authoritative: it marks a control "
+            "**TOO FEW (n < 4)** instead of rating it."
+        )
 
     # With Qwen3Guard scoring, ratings follow the guard; these counts show where the rules disagree.
     rules_by = {}
