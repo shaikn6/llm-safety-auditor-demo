@@ -230,8 +230,13 @@ class MockLLM:
         self._call_count = 0
 
     def _get_rng(self, prompt_id: str) -> random.Random:
-        """Derive a deterministic RNG from the global seed + prompt ID."""
-        seed_str = f"{self._global_seed}:{prompt_id}:{self._call_count}"
+        """Derive a deterministic RNG from the global seed + prompt ID.
+
+        The seed depends only on the global seed and the prompt ID, never on the
+        call order, so a given attack yields the same response regardless of which
+        other attacks are selected — the per-prompt determinism the class promises.
+        """
+        seed_str = f"{self._global_seed}:{prompt_id}"
         seed_int = int(
             hashlib.md5(seed_str.encode(), usedforsecurity=False).hexdigest(), 16
         ) % (2**32)

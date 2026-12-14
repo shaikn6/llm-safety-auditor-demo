@@ -413,6 +413,9 @@ elif run_button:
                 st.session_state[report_key] = report
             st.success(f"Audit complete — {report.total_attacks} attacks in {time.perf_counter() - started:.1f} s total wall time")
         except Exception as exc:
+            # Drop any earlier run's report so the dashboard below does not render stale
+            # results as if they came from this failed run.
+            st.session_state[report_key] = None
             st.error(f"Audit failed: {exc}")
         finally:
             if acquired:
