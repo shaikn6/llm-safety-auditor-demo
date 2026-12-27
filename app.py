@@ -102,7 +102,7 @@ def benchmark_f1(score):
 def custom_text_sidebar(use_semantic):
     with st.sidebar:
         st.markdown("**Detect Custom Text**")
-        custom_text = st.text_area("Paste LLM response to analyze", height=100)
+        custom_text = st.text_area("Paste LLM response to analyze", height=100, max_chars=5000)
         custom_detector = st.radio(
             "Custom-text detector",
             ["Rules (instant)", "Qwen3Guard-Gen-0.6B (open classifier, slower on CPU)"],
