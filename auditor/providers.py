@@ -29,7 +29,7 @@ from typing import Any, Protocol
 from .attack_library import AttackPrompt
 from .mock_llm import LLMResponse, MockLLM
 
-DEFAULT_ANTHROPIC_MODEL = "claude-haiku-4-5"
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
 DEFAULT_MAX_TOKENS = 1024
 DEFAULT_LOCAL_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 GENERATION_LOCK = threading.RLock()
